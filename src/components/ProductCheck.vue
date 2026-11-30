@@ -96,14 +96,15 @@ onMounted(loadCategories)
 </script>
 
 <style scoped>
-.card { border: 1px solid #e5e5e5; border-radius: 12px; padding: 16px; margin-bottom: 16px; }
-label { display: block; font-size: 13px; color: #666; margin-bottom: 8px; font-weight: 500; }
+.card { border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 16px; background: var(--card); }
+label { display: block; font-size: 13px; color: var(--text-soft); margin-bottom: 8px; font-weight: 500; }
 .select-row { display: flex; gap: 10px; }
-select { flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 8px; font-size: 14px; background: white; }
+select { flex: 1; padding: 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; background: var(--card); color: var(--text); }
+select:focus { outline: none; border-color: var(--color-2); }
 
 .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-bottom: 16px; }
-.product-card { border: 1px solid #eee; border-radius: 10px; padding: 14px; cursor: pointer; transition: box-shadow 0.2s; }
-.product-card:hover { box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+.product-card { border: 1px solid var(--border); border-radius: 10px; padding: 14px; cursor: pointer; transition: all 0.2s; background: var(--card); }
+.product-card:hover { border-color: var(--color-1); box-shadow: 0 4px 14px rgba(29, 114, 153, 0.14); }
 .prod-name { font-size: 14px; font-weight: 500; margin-bottom: 8px; line-height: 1.4; }
 .prod-meta { display: flex; justify-content: space-between; align-items: center; }
 .trust-badge { font-size: 11px; padding: 3px 8px; border-radius: 4px; font-weight: 500; }

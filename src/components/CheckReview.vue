@@ -51,10 +51,11 @@ async function check() {
 </script>
 
 <style scoped>
-.card { border: 1px solid #e5e5e5; border-radius: 12px; padding: 16px; margin-bottom: 16px; }
-label { display: block; font-size: 13px; color: #666; margin-bottom: 8px; font-weight: 500; }
-textarea { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 14px; box-sizing: border-box; resize: vertical; }
-.btn { background: #000; color: #fff; border: none; padding: 10px 24px; border-radius: 8px; font-size: 14px; cursor: pointer; margin-top: 10px; }
+.card { border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 16px; background: var(--card); }
+label { display: block; font-size: 13px; color: var(--text-soft); margin-bottom: 8px; font-weight: 500; }
+textarea { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; box-sizing: border-box; resize: vertical; font-family: inherit; }
+textarea:focus { outline: none; border-color: var(--color-2); }
+.btn { background: var(--grad); color: #fff; border: none; padding: 10px 24px; border-radius: 8px; font-size: 14px; cursor: pointer; margin-top: 10px; }
 .btn:disabled { opacity: 0.6; }
 
 .verdict { display: flex; align-items: center; gap: 12px; padding: 16px; border-radius: 10px; }
