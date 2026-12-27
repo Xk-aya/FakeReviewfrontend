@@ -24,7 +24,7 @@
 
 <script setup>
 const steps = [
-  { title: "Check a review", desc: "Go to the “Check Review” tab and paste any review text. FakeGuard predicts fake or genuine, shows a confidence score, and explains which signals triggered the flag." },
+  { title: "Check a review", desc: "Go to the “Check Review” tab and paste any English review text (the model is trained on English Amazon/Yelp data). FakeGuard predicts fake or genuine, shows a confidence score, and explains which signals triggered the flag." },
   { title: "Check a product", desc: "Go to the “Product Link” tab and paste an Amazon product URL. The system scans the product's reviews and summarises how many look suspicious." },
   { title: "Browse products", desc: "Go to the “Browse Product” tab, pick a category, and inspect every review of any product — each one is labelled fake or genuine with reasons." },
 ]

@@ -4,11 +4,11 @@
       <label>Select a product category</label>
       <div class="select-row">
         <select v-model="selectedCategory" @change="onCategoryChange">
-          <option value="">选择大类</option>
+          <option value="">Select category</option>
           <option v-for="cat in categories" :key="cat.id" :value="cat.id">{{ cat.name }}</option>
         </select>
         <select v-model="selectedSubcategory" @change="onSubcategoryChange" :disabled="!subcategories.length">
-          <option value="">选择中类</option>
+          <option value="">Select subcategory</option>
           <option v-for="sub in subcategories" :key="sub.id" :value="sub.id">{{ sub.name }}</option>
         </select>
       </div>

@@ -1,22 +1,22 @@
 <template>
   <div class="check-review">
     <div class="card">
-      <label>Paste a review you're unsure about</label>
+      <label>Paste a review you're unsure about (English only)</label>
       <textarea v-model="text" rows="4" placeholder="e.g. Absolutely amazing!!! Best ever, must buy!!!"></textarea>
       <button class="btn" @click="check" :disabled="loading">{{ loading ? 'Checking...' : 'Check this review' }}</button>
     </div>
 
     <div v-if="result" class="card result">
       <div class="verdict" :class="result.label">
-        <div class="icon">{{ result.label === 'fake' ? '⚠️' : '✅' }}</div>
+        <div class="icon">{{ result.label === 'fake' ? '⚠️' : result.label === 'genuine' ? '✅' : '🌐' }}</div>
         <div class="text">
-          <div class="main">{{ result.label === 'fake' ? 'Likely Fake' : 'Likely Genuine' }}</div>
-          <div class="sub">Confidence: {{ (result.confidence * 100).toFixed(0) }}%</div>
+          <div class="main">{{ result.label === 'fake' ? 'Likely Fake' : result.label === 'genuine' ? 'Likely Genuine' : 'Language Not Supported' }}</div>
+          <div class="sub">{{ result.language_notice || (result.confidence != null ? 'Confidence: ' + (result.confidence * 100).toFixed(0) + '%' : '') }}</div>
         </div>
       </div>
 
-      <div v-if="result.reasons?.length" class="reasons">
-        <div class="reason-title">Why?</div>
+      <div v-if="result.label === 'fake' && result.reasons?.length" class="reasons">
+        <div class="reason-title">Why is this review flagged?</div>
         <div class="reason-list">
           <span v-for="r in result.reasons" :key="r" class="tag">{{ r }}</span>
         </div>
@@ -61,6 +61,7 @@ textarea:focus { outline: none; border-color: var(--color-2); }
 .verdict { display: flex; align-items: center; gap: 12px; padding: 16px; border-radius: 10px; }
 .verdict.fake { background: #fff5f5; }
 .verdict.genuine { background: #f0fff4; }
+.verdict.unknown { background: #f0f7ff; }
 .icon { font-size: 32px; }
 .main { font-size: 18px; font-weight: 600; }
 .sub { font-size: 13px; color: #666; margin-top: 2px; }
