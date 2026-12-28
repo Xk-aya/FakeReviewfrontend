@@ -28,18 +28,28 @@
         </div>
       </div>
 
-      <div v-if="result.flagged.length" class="flagged-section">
-        <div class="section-title">Suspicious reviews found:</div>
-        <div v-for="item in result.flagged.slice(0, 5)" :key="item.index" class="flag-row">
+      <div v-if="result.top_suspicious?.length" class="flagged-section">
+        <div class="section-title">⚠ Most suspicious reviews (top {{ result.top_suspicious.length }}) — judge for yourself:</div>
+        <div v-for="item in result.top_suspicious" :key="item.index" class="flag-row suspect">
           <div class="flag-text">{{ item.text }}</div>
           <div class="flag-meta">
-            <span class="conf">{{ (item.confidence * 100).toFixed(0) }}% confidence</span>
+            <span class="conf">{{ ((item.proba_fake ?? item.confidence) * 100).toFixed(0) }}% fake probability</span>
           </div>
-          <div class="flag-tags">
+          <div v-if="item.reasons?.length" class="flag-tags">
             <span v-for="r in item.reasons" :key="r" class="mini-tag">{{ r }}</span>
           </div>
         </div>
-        <p v-if="result.flagged.length > 5" class="more">+ {{ result.flagged.length - 5 }} more flagged reviews</p>
+      </div>
+
+      <div v-if="result.all_results?.length" class="flagged-section">
+        <div class="section-title">All {{ result.all_results.length }} reviews:</div>
+        <div v-for="item in result.all_results" :key="item.index" class="flag-row" :class="item.label">
+          <div class="flag-row-head">
+            <span :class="['badge-sm', item.label]">{{ item.label === 'fake' ? '⚠ Fake' : '✓ Genuine' }}</span>
+            <span class="conf">{{ (item.confidence * 100).toFixed(0) }}% confidence</span>
+          </div>
+          <div class="flag-text">{{ item.text }}</div>
+        </div>
       </div>
 
       <div v-if="result.message" class="demo-note">{{ result.message }}</div>
@@ -108,15 +118,21 @@ input:focus { outline: none; border-color: var(--color-2); }
 .stat-box.flagged .num { color: #c53030; }
 .stat-box.pct .num { color: #b7791f; }
 
-.flagged-section { margin-top: 16px; padding-top: 16px; border-top: 1px solid #eee; }
+.flagged-section { margin-top: 16px; padding-top: 16px; border-top: 1px solid #eee; max-height: 560px; overflow-y: auto; }
 .section-title { font-size: 13px; font-weight: 500; margin-bottom: 10px; color: #444; }
-.flag-row { padding: 10px 0; border-bottom: 1px solid #f0f0f0; }
-.flag-row:last-child { border-bottom: none; }
+.flag-row { padding: 10px 12px; border-bottom: 1px solid #f0f0f0; border-radius: 6px; margin-bottom: 6px; }
+.flag-row.suspect { border: 1px solid #f3c1c1; border-left: 4px solid #c53030; background: #fff8f8; }
+.flag-row.fake { border-left: 4px solid #c53030; }
+.flag-row.genuine { border-left: 4px solid #276749; }
+.flag-row-head { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.badge-sm { font-size: 11px; padding: 2px 8px; border-radius: 4px; font-weight: 600; }
+.badge-sm.fake { background: #fde8e8; color: #c53030; }
+.badge-sm.genuine { background: #e6ffed; color: #276749; }
 .flag-text { font-size: 13px; color: #444; margin-bottom: 6px; line-height: 1.5; }
 .flag-meta { margin-bottom: 4px; }
 .conf { font-size: 12px; color: #888; }
+.flag-row.suspect .conf { color: #c53030; font-weight: 600; }
 .flag-tags { display: flex; gap: 6px; flex-wrap: wrap; }
 .mini-tag { display: inline-block; background: #fffbeb; color: #92400e; padding: 2px 8px; border-radius: 3px; font-size: 11px; }
-.more { font-size: 12px; color: #888; text-align: center; margin-top: 10px; }
 .demo-note { font-size: 12px; color: #888; margin-top: 12px; font-style: italic; }
 </style>

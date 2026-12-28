@@ -35,19 +35,37 @@
       </div>
       <p class="hint">Suspicious rate: {{ productDetail.stats.suspicious_pct }}% ({{ productDetail.stats.flagged_count }} / {{ productDetail.stats.total_reviews }} reviews)</p>
 
-      <div class="review-list">
-        <div v-for="(r, i) in productDetail.reviews.slice(0, 5)" :key="i" class="mini-review" :class="r.prediction.label">
-          <span :class="['dot', r.prediction.label]"></span>
-          <span class="r-text">{{ r.text.slice(0, 120) }}{{ r.text.length > 120 ? '...' : '' }}</span>
+      <div v-if="topSuspicious.length" class="top-suspicious">
+        <div class="section-title">⚠ Most suspicious reviews (top {{ topSuspicious.length }}) — judge for yourself:</div>
+        <div v-for="(r, i) in topSuspicious" :key="i" class="suspect-card">
+          <div class="suspect-head">
+            <span class="badge fake">⚠ Fake</span>
+            <span class="conf">{{ (r.prediction.proba_fake * 100).toFixed(0) }}% fake probability</span>
+          </div>
+          <p class="suspect-text">{{ r.text }}</p>
+          <div v-if="r.reasons?.length" class="reasons-row">
+            <span v-for="t in r.reasons" :key="t" class="mini-tag">{{ t }}</span>
+          </div>
         </div>
       </div>
-      <p v-if="productDetail.reviews.length > 5" class="more">+ {{ productDetail.reviews.length - 5 }} more reviews</p>
+
+      <div class="section-title">All reviews ({{ productDetail.reviews.length }})</div>
+      <div class="review-list full">
+        <div v-for="(r, i) in productDetail.reviews" :key="i" class="review-row" :class="r.prediction.label">
+          <div class="review-row-head">
+            <span :class="['badge', r.prediction.label]">{{ r.prediction.label === 'fake' ? '⚠ Fake' : '✓ Genuine' }}</span>
+            <span v-if="r.rating" class="stars">{{ '★'.repeat(Math.round(r.rating)) }}{{ '☆'.repeat(5 - Math.round(r.rating)) }}</span>
+            <span class="conf">{{ (r.prediction.confidence * 100).toFixed(0) }}% confidence</span>
+          </div>
+          <p class="r-text">{{ r.text }}</p>
+        </div>
+      </div>
     </div>
   </div>
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, computed, onMounted, nextTick } from 'vue'
 import axios from 'axios'
 const API = 'http://127.0.0.1:8000'
 
@@ -57,6 +75,14 @@ const selectedSubcategory = ref('')
 const subcategories = ref([])
 const products = ref([])
 const productDetail = ref(null)
+
+const topSuspicious = computed(() => {
+  if (!productDetail.value) return []
+  return [...productDetail.value.reviews]
+    .filter(r => r.prediction.label === 'fake')
+    .sort((a, b) => (b.prediction.proba_fake ?? 0) - (a.prediction.proba_fake ?? 0))
+    .slice(0, 3)
+})
 
 function trustLevel(pct) {
   if (pct < 15) return 'high'
@@ -90,6 +116,8 @@ async function onSubcategoryChange() {
 async function selectProduct(pid) {
   const { data } = await axios.get(`${API}/browser/product/${pid}`)
   productDetail.value = data
+  await nextTick()
+  document.querySelector('.card.detail')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
 
 onMounted(loadCategories)
@@ -116,13 +144,27 @@ select:focus { outline: none; border-color: var(--color-2); }
 .detail-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
 .detail-header h4 { margin: 0; font-size: 18px; }
 .trust-score { font-size: 14px; color: #444; }
-.hint { font-size: 12px; color: #888; margin-bottom: 12px; }
+.hint { font-size: 12px; color: var(--text-soft); margin-bottom: 16px; }
 
-.review-list { display: flex; flex-direction: column; gap: 8px; }
-.mini-review { display: flex; align-items: flex-start; gap: 8px; padding: 8px; border-radius: 6px; background: #fafafa; font-size: 13px; line-height: 1.5; }
-.dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 5px; flex-shrink: 0; }
-.dot.fake { background: #c53030; }
-.dot.genuine { background: #276749; }
-.r-text { color: #444; }
-.more { font-size: 12px; color: #888; text-align: center; margin-top: 8px; }
+.section-title { font-size: 13px; font-weight: 600; color: var(--text-h); margin: 16px 0 10px; }
+
+.top-suspicious { margin-bottom: 8px; }
+.suspect-card { border: 1px solid #f3c1c1; border-left: 4px solid #c53030; background: #fff8f8; border-radius: 8px; padding: 12px 14px; margin-bottom: 10px; }
+.suspect-head { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.suspect-head .conf { font-size: 12px; color: #c53030; font-weight: 600; }
+.suspect-text { font-size: 13px; color: #333; line-height: 1.6; margin: 0 0 8px; }
+.reasons-row { display: flex; gap: 6px; flex-wrap: wrap; }
+
+.badge { font-size: 11px; padding: 3px 10px; border-radius: 4px; font-weight: 600; }
+.badge.fake { background: #fde8e8; color: #c53030; }
+.badge.genuine { background: #e6ffed; color: #276749; }
+
+.review-list.full { display: flex; flex-direction: column; gap: 8px; max-height: 520px; overflow-y: auto; }
+.review-row { border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+.review-row.fake { border-left: 4px solid #c53030; background: #fffdfd; }
+.review-row.genuine { border-left: 4px solid #276749; }
+.review-row-head { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.stars { color: #f6ad55; font-size: 13px; letter-spacing: 1px; }
+.review-row-head .conf { font-size: 12px; color: var(--text-soft); }
+.r-text { font-size: 13px; color: #444; line-height: 1.55; margin: 0; }
 </style>
