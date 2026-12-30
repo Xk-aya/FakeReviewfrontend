@@ -1,8 +1,12 @@
 <template>
   <div class="url-check">
+    <div class="page-intro">
+      <div class="intro-title">How to use</div>
+      <p class="intro-text">Paste an Amazon or Walmart product URL below (full browser links with tracking parameters work fine). Walmart links are analyzed live; Amazon links use simulated reviews due to Amazon's anti-bot restrictions.</p>
+    </div>
     <div class="card">
-      <label>Paste an Amazon product link</label>
-      <input v-model="url" placeholder="https://www.amazon.com/dp/B08N5WRWNW" />
+      <label>Paste an Amazon or Walmart product link</label>
+      <input v-model="url" placeholder="https://www.walmart.com/ip/Apple-AirPods-4/11381374703" />
       <p class="hint">We'll scan the reviews and flag suspicious ones.</p>
       <button class="btn" @click="analyze" :disabled="loading">{{ loading ? 'Scanning...' : 'Analyze product' }}</button>
     </div>
@@ -96,6 +100,26 @@ async function analyze() {
 </script>
 
 <style scoped>
+.page-intro {
+  background: linear-gradient(120deg, rgba(29, 114, 153, 0.1), rgba(29, 153, 130, 0.08));
+  border: 1px solid rgba(29, 114, 153, 0.28);
+  border-left: 4px solid var(--color-2);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 0 0 16px;
+}
+.intro-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--color-3);
+  margin-bottom: 6px;
+}
+.intro-text {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--text);
+  margin: 0;
+}
 .card { border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 16px; background: var(--card); }
 label { display: block; font-size: 13px; color: var(--text-soft); margin-bottom: 8px; font-weight: 500; }
 input { width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; box-sizing: border-box; }

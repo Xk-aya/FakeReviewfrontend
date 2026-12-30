@@ -1,5 +1,9 @@
 <template>
   <div class="product-check">
+    <div class="page-intro">
+      <div class="intro-title">How to use</div>
+      <p class="intro-text">Pick a category, click any product, and inspect every review — each one is labelled fake or genuine, with the most suspicious highlighted so you can judge for yourself.</p>
+    </div>
     <div class="card">
       <label>Select a product category</label>
       <div class="select-row">
@@ -124,6 +128,26 @@ onMounted(loadCategories)
 </script>
 
 <style scoped>
+.page-intro {
+  background: linear-gradient(120deg, rgba(29, 114, 153, 0.1), rgba(29, 153, 130, 0.08));
+  border: 1px solid rgba(29, 114, 153, 0.28);
+  border-left: 4px solid var(--color-2);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 0 0 16px;
+}
+.intro-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--color-3);
+  margin-bottom: 6px;
+}
+.intro-text {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--text);
+  margin: 0;
+}
 .card { border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 16px; background: var(--card); }
 label { display: block; font-size: 13px; color: var(--text-soft); margin-bottom: 8px; font-weight: 500; }
 .select-row { display: flex; gap: 10px; }

@@ -1,14 +1,15 @@
 <template>
   <div class="tips">
-    <div class="card intro">
-      <h3>How to Use FakeGuard</h3>
-      <div class="step" v-for="(s, i) in steps" :key="i">
-        <div class="num">{{ i + 1 }}</div>
-        <div class="content">
-          <div class="title">{{ s.title }}</div>
-          <div class="desc">{{ s.desc }}</div>
-        </div>
-      </div>
+    <div class="hero-banner">
+      <p class="kicker">FAKE REVIEW DETECTION SYSTEM</p>
+      <p class="tagline">Fake Review Checker</p>
+      <p class="summary">
+        FakeGuard helps online shoppers spot deceptive reviews. Paste any review or
+        product link and our multi-signal ensemble — trained on 40,000+ labelled
+        Amazon reviews and cross-validated on the Yelp spam dataset — flags
+        suspicious content and explains exactly why.
+      </p>
+      <p class="foot">Multi-Signal Ensemble · TF-IDF + Linguistic + Character Features</p>
     </div>
 
     <h3 class="section-title">How to Spot Fake Reviews Yourself</h3>
@@ -23,12 +24,6 @@
 </template>
 
 <script setup>
-const steps = [
-  { title: "Check a review", desc: "Go to the “Check Review” tab and paste any English review text (the model is trained on English Amazon/Yelp data). FakeGuard predicts fake or genuine, shows a confidence score, and explains which signals triggered the flag." },
-  { title: "Check a product", desc: "Go to the “Product Link” tab and paste an Amazon product URL. The system scans the product's reviews and summarises how many look suspicious." },
-  { title: "Browse products", desc: "Go to the “Browse Product” tab, pick a category, and inspect every review of any product — each one is labelled fake or genuine with reasons." },
-]
-
 const tips = [
   { title: "Too many exclamation marks", desc: "Genuine reviews rarely use '!!!' repeatedly. Fake reviews often overuse them to sound enthusiastic." },
   { title: "Extreme language", desc: "Phrases like 'changed my life', 'best ever', 'must buy' are common in fake reviews." },
@@ -42,32 +37,51 @@ const tips = [
 <style scoped>
 .tips { padding: 4px 0; }
 
-h3 { font-size: 18px; margin-bottom: 14px; }
-
-.card {
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 18px;
-  margin-bottom: 20px;
-  background: var(--card);
-}
-
-.step { display: flex; gap: 14px; padding: 10px 0; }
-.step + .step { border-top: 1px solid var(--border); }
-
-.num {
-  width: 28px;
-  height: 28px;
-  background: var(--grad);
+.hero-banner {
+  background:
+    radial-gradient(ellipse 70% 60% at 78% 10%, rgba(29, 153, 130, 0.4), transparent 62%),
+    radial-gradient(ellipse 60% 55% at 12% 88%, rgba(29, 52, 153, 0.6), transparent 65%),
+    var(--grad-deep);
+  border-radius: 14px;
   color: #fff;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 13px;
-  font-weight: 600;
-  flex-shrink: 0;
+  text-align: center;
+  padding: 40px 28px 32px;
+  margin-bottom: 20px;
 }
+
+.kicker {
+  font-size: 11px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0 0 12px;
+}
+
+.tagline {
+  font-family: var(--serif);
+  font-size: clamp(26px, 5vw, 40px);
+  letter-spacing: 0.04em;
+  color: #fff;
+  margin: 0 0 14px;
+}
+
+.summary {
+  font-size: 14px;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.78);
+  max-width: 600px;
+  margin: 0 auto 14px;
+}
+
+.foot {
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.42);
+  margin: 0;
+}
+
+h3 { font-size: 18px; margin-bottom: 14px; }
 
 .section-title { margin-top: 8px; }
 

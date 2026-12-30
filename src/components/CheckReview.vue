@@ -1,5 +1,9 @@
 <template>
   <div class="check-review">
+    <div class="page-intro">
+      <div class="intro-title">How to use</div>
+      <p class="intro-text">Paste any English review below. FakeGuard predicts fake or genuine, shows a confidence score, and explains which signals triggered the flag.</p>
+    </div>
     <div class="card">
       <label>Paste a review you're unsure about (English only)</label>
       <textarea v-model="text" rows="4" placeholder="e.g. Absolutely amazing!!! Best ever, must buy!!!"></textarea>
@@ -51,6 +55,26 @@ async function check() {
 </script>
 
 <style scoped>
+.page-intro {
+  background: linear-gradient(120deg, rgba(29, 114, 153, 0.1), rgba(29, 153, 130, 0.08));
+  border: 1px solid rgba(29, 114, 153, 0.28);
+  border-left: 4px solid var(--color-2);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 0 0 16px;
+}
+.intro-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--color-3);
+  margin-bottom: 6px;
+}
+.intro-text {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--text);
+  margin: 0;
+}
 .card { border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 16px; background: var(--card); }
 label { display: block; font-size: 13px; color: var(--text-soft); margin-bottom: 8px; font-weight: 500; }
 textarea { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; box-sizing: border-box; resize: vertical; font-family: inherit; }

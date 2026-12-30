@@ -1,39 +1,19 @@
 <template>
-  <!-- ================= LANDING PAGE ================= -->
-  <div v-if="!entered" class="landing">
-    <div class="hero">
-      <p class="kicker">FAKE REVIEW DETECTION SYSTEM</p>
-      <h1 class="brand">FakeGuard</h1>
-      <p class="tagline">Fake Review Checker</p>
-      <p class="summary">
-        FakeGuard helps online shoppers spot deceptive reviews. Paste any review or
-        product link and our multi-signal ensemble — trained on 40,000+ labelled
-        Amazon reviews and cross-validated on the Yelp spam dataset — flags
-        suspicious content and explains exactly why.
-      </p>
-      <button class="enter-btn" @click="enter">
-        ENTER <span class="arrow">→</span>
-      </button>
-    </div>
-    <p class="foot">Multi-Signal Ensemble · TF-IDF + Linguistic + Character Features</p>
-  </div>
-
-  <!-- ================= MAIN APP ================= -->
-  <div v-else class="app">
+  <div class="app">
     <header class="topbar">
-      <div class="brand-block" @click="entered = false" title="Back to home">
+      <div class="brand-block" @click="tab = 'home'" title="Home">
         <span class="brand-name">FakeGuard</span>
         <span class="brand-sub">Fake Review Checker</span>
       </div>
       <nav>
-        <button :class="{ active: tab === 'howto' }" @click="tab = 'howto'">How to Use</button>
+        <button :class="{ active: tab === 'home' }" @click="tab = 'home'">Home</button>
         <button :class="{ active: tab === 'url' }" @click="tab = 'url'">Product Link</button>
         <button :class="{ active: tab === 'check' }" @click="tab = 'check'">Check Review</button>
         <button :class="{ active: tab === 'product' }" @click="tab = 'product'">Browse Product</button>
       </nav>
     </header>
     <main>
-      <TipsView v-if="tab === 'howto'" />
+      <TipsView v-if="tab === 'home'" />
       <URLView v-if="tab === 'url'" />
       <CheckReview v-if="tab === 'check'" />
       <ProductCheck v-if="tab === 'product'" />
@@ -48,101 +28,10 @@ import URLView from './components/URLAnalysis.vue'
 import ProductCheck from './components/ProductCheck.vue'
 import TipsView from './components/Tips.vue'
 
-const entered = ref(false)
-const tab = ref('howto')
-
-function enter() {
-  entered.value = true
-  tab.value = 'howto'
-}
+const tab = ref('home')
 </script>
 
 <style scoped>
-/* ================= Landing ================= */
-.landing {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  background:
-    radial-gradient(ellipse 70% 55% at 72% 18%, rgba(29, 153, 130, 0.35), transparent 60%),
-    radial-gradient(ellipse 60% 50% at 18% 82%, rgba(29, 52, 153, 0.55), transparent 65%),
-    var(--grad-deep);
-  color: #fff;
-  text-align: center;
-  padding: 48px 24px 32px;
-  position: relative;
-}
-
-.hero {
-  max-width: 720px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 22px;
-}
-
-.kicker {
-  font-size: 13px;
-  letter-spacing: 0.42em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.72);
-  margin: 0;
-}
-
-.brand {
-  font-family: var(--serif);
-  font-size: clamp(64px, 13vw, 128px);
-  font-weight: 400;
-  letter-spacing: 0.01em;
-  line-height: 1;
-  color: #fff;
-}
-
-.tagline {
-  font-size: clamp(18px, 3vw, 24px);
-  font-weight: 300;
-  letter-spacing: 0.14em;
-  color: rgba(255, 255, 255, 0.92);
-}
-
-.summary {
-  font-size: 15px;
-  line-height: 1.85;
-  color: rgba(255, 255, 255, 0.72);
-  max-width: 560px;
-}
-
-.enter-btn {
-  margin-top: 14px;
-  background: transparent;
-  color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.65);
-  padding: 15px 44px;
-  font-size: 13px;
-  letter-spacing: 0.28em;
-  cursor: pointer;
-  transition: background 0.25s, color 0.25s;
-}
-
-.enter-btn .arrow { letter-spacing: 0; }
-
-.enter-btn:hover {
-  background: #fff;
-  color: #123a6b;
-}
-
-.foot {
-  position: absolute;
-  bottom: 22px;
-  font-size: 11px;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.38);
-}
-
-/* ================= Main app ================= */
 .app {
   max-width: 880px;
   margin: 0 auto;
